@@ -71,7 +71,7 @@ export function newAttempt(id) {
   const selected = [];
   for (const subject of SUBJECTS) {
     const available = QUESTIONS.map((q, i) => ({ q, i })).filter(
-      ({ q, i }) => q.subject === subject.name && i !== 160,
+      ({ q }) => q.subject === subject.name && !q.excludeFromNewAttempts,
     );
     if (available.length < subject.count)
       throw Error("มีข้อสอบหมวด " + subject.name + " ไม่เพียงพอ");

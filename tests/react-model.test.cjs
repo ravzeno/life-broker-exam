@@ -72,7 +72,10 @@ test("restoring attempts preserves snapshots and rejects invalid saved data", as
   assert.equal(recovered.answers[1], 2);
   assert.equal(recovered.answers[9999], undefined);
 });
-test("new attempts exclude the duplicate question", async () => {
+test("new attempts exclude ambiguous and duplicate questions", async () => {
   const m = await model;
-  for (let i = 0; i < 20; i++) assert.equal(m.newAttempt("test").order.includes(160), false);
+  for (let i = 0; i < 20; i++) {
+    const attempt = m.newAttempt("test");
+    for (const index of [89, 116, 160, 325]) assert.equal(attempt.order.includes(index), false);
+  }
 });
